@@ -1,10 +1,11 @@
-# 🏃‍♂️ Recommended GitHub Actions Self-Hosted Runner Setup (Single VM, Multiple Runners)
+# 🏃‍♂️ Recommended GitHub Actions Self-Hosted Runner Setup (Single VM, 4 Runners)
 
 ## Scenario
 
 - **Expectation:** At any given time, 3–5 individuals may trigger the same workflow simultaneously.
 - **Goal:** Run all concurrent jobs efficiently on a single virtual machine (VM).
 - **Workflow Type:** Typical for API calls, scripting, light builds/tests (not heavy CI/CD pipelines).
+- **This setup is tailored for 4 runners with cost estimates included.**
 
 ---
 
@@ -12,13 +13,31 @@
 
 | Resource   | Recommended Value | Notes                                            |
 |------------|------------------|--------------------------------------------------|
-| vCPUs      | 8                | 1–2 vCPUs per runner (5 x 1.5 ≈ 7.5)             |
-| RAM        | 16 GB            | 2–3 GB per runner, plus buffer for OS            |
+| vCPUs      | 8                | 2 vCPUs per runner (4 x 2 = 8)                   |
+| RAM        | 16 GB            | 3–4 GB per runner, plus buffer for OS            |
 | Disk       | 100 GB SSD       | Fast storage for checkouts and temporary files   |
 | Network    | 100 Mbps+        | For API calls and downloads                      |
 | OS         | Ubuntu 22.04 LTS | Stable, well-supported, and widely used          |
 
-> **Note:** Scale up if jobs become more resource intensive.
+> **Note:** This setup provides ample resources for 4 concurrent jobs; scale up if jobs become more resource intensive.
+
+---
+
+## 💸 Potential Cost Estimates (Monthly)
+
+**Actual cost depends on cloud provider, region, and reserved/spot vs. on-demand pricing.**
+
+| Provider         | Example Instance Type        | Monthly Cost (approx.) |
+|------------------|-----------------------------|------------------------|
+| AWS EC2          | m6a.2xlarge (8 vCPU/32 GB)  | ~$300                  |
+| Azure            | D8as_v5 (8 vCPU/32 GB)      | ~$280                  |
+| Google Cloud     | n2-standard-8 (8 vCPU/32 GB)| ~$320                  |
+| DigitalOcean     | 8 vCPU/16 GB, 160 GB SSD    | $120                   |
+| Hetzner Dedicated| AX41 (8 vCPU/64 GB/512 GB)  | ~$45                   |
+
+- **Storage:** 100 GB SSD usually ~$10/month extra with most providers.
+- **Self-hosted runners:** You only pay for the VM, not per run.  
+- **GitHub-hosted runners:** Not applicable here, but would scale with usage.
 
 ---
 
@@ -60,12 +79,12 @@ curl -o actions-runner-linux-x64.tar.gz -L https://github.com/actions/runner/rel
 tar xzf actions-runner-linux-x64.tar.gz
 ```
 
-#### Register 5 Runners (One Directory per Runner)
+#### Register 4 Runners (One Directory per Runner)
 
 Replace `ORG/REPO` and `YOUR_RUNNER_TOKEN` with your actual organization/repo and registration token from GitHub UI.
 
 ```sh
-for i in {1..5}; do
+for i in {1..4}; do
   mkdir runner$i
   cp -r * runner$i/
   cd runner$i
@@ -77,7 +96,7 @@ done
 #### Install Each Runner as a Service
 
 ```sh
-for i in {1..5}; do
+for i in {1..4}; do
   cd runner$i
   sudo ./svc.sh install
   sudo ./svc.sh start
@@ -123,7 +142,6 @@ runs-on: [self-hosted, linux, X64]
     runner2/
     runner3/
     runner4/
-    runner5/
 ```
 
 ---
@@ -154,8 +172,8 @@ jobs:
 
 | # Runners | vCPUs | RAM  | Disk  | Suitable For                       |
 |-----------|-------|------|-------|------------------------------------|
-| 5         | 8     | 16GB | 100GB | API calls, scripting, light builds |
+| 4         | 8     | 16GB | 100GB | API calls, scripting, light builds |
 
 ---
 
-**This setup gives you 5 concurrent jobs on one VM, with efficient resource use and easy management.**
+**This setup gives you 4 concurrent jobs on one VM, balancing performance and resource efficiency, with easy management and predictable cost.**
