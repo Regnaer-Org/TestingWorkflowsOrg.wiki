@@ -9,6 +9,24 @@
 
 ---
 
+## ❌ Why OSS2.0, Kubernetes, and Helm Are Not Needed
+
+### OSS2.0
+- OSS2.0 is a GitHub-hosted runner platform designed for GitHub’s own infrastructure and is not generally necessary (or available) for self-hosted scenarios.
+- For a small team or project with modest concurrency (like this guide), **GitHub’s official self-hosted runner software** is all you need.
+
+### Kubernetes & Helm
+- **Kubernetes** is a container orchestration system mainly used for large, dynamic, or highly variable workloads that require scaling runners up and down automatically.
+- **Helm** acts as a package manager for Kubernetes, often used to install and manage runner controllers or operators.
+- For a simple, predictable workload (like 3–5 concurrent jobs, 4 runners on one VM), Kubernetes and Helm add unnecessary complexity, operational overhead, and cost.
+- **Single-VM runner management** (as shown below) is much easier to set up, maintain, and troubleshoot for small teams.
+
+> **Summary:**  
+> For most organizations and teams, a straightforward VM-based setup with multiple runners is simpler, cheaper, and easier than deploying and maintaining Kubernetes, Helm, or OSS2.0 solutions.  
+> Use Kubernetes/Helm only if you need autoscaling, ephemeral runner pods, or have enterprise-scale needs.
+
+---
+
 ## 💻 VM Specifications
 
 | Resource   | Recommended Value | Notes                                            |
@@ -176,4 +194,5 @@ jobs:
 
 ---
 
-**This setup gives you 4 concurrent jobs on one VM, balancing performance and resource efficiency, with easy management and predictable cost.**
+**This setup gives you 4 concurrent jobs on one VM, balancing performance and resource efficiency, with easy management and predictable cost.  
+No Kubernetes, Helm, or OSS2.0 required for efficient operation at this scale.**
