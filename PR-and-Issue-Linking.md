@@ -65,6 +65,58 @@ jobs:
 
 ---
 
+## 👩‍💻 **How to Correctly Link Issues and PRs**
+
+### **For Issues and PRs in the Same Repository**
+
+**You must link your PR to an issue by:**
+1. **Including a closing keyword and the issue number in the PR description/body.**  
+   - Example:  
+     ```
+     Closes #123
+     ```
+     or  
+     ```
+     Fixes #456
+     Resolves #789
+     ```
+   - **This must be in the main PR description/body**, not in a comment or the PR title.
+
+2. **Alternatively, use the "Linked issues" section in the PR sidebar** (on github.com) to manually link an issue from the same repository.
+
+> ⚠️ **Do not rely on PR comments or the PR title—these will not be detected by the workflow or GitHub’s automation.**
+
+---
+
+### **For Issues in a Different Repository (Cross-Repo)**
+
+**You must link your PR to an issue in another repository by:**
+1. **Including a reference in the PR description/body using the full cross-repo syntax.**  
+   - Example:  
+     ```
+     Closes orgname/other-repo#123
+     ```
+   - You can also use `Fixes` or `Resolves` as the keyword.
+
+2. **This must be in the PR body/description** at the time the PR is merged.
+
+> ⚠️ **Comments and PR titles are not recognized for linking or closing issues, and the PR sidebar does not allow linking to cross-repo issues.**
+
+**Note:**  
+As of April 2025, when merging a PR with a cross-repo closing keyword, you can choose whether the referenced issue is automatically closed or kept open using the checkbox in the merge dialog.
+
+---
+
+### **Example PR Body**
+
+```
+This PR implements the new authentication flow.
+
+Closes orgname/issue-tracker#42
+```
+
+---
+
 ## 🛡️ How to Prevent Bypassing
 
 Two main bypass strategies require extra attention:
@@ -109,7 +161,7 @@ If your code lives in one repo (e.g., `org/code-repo`) and issues are tracked in
 - **Closing keywords (e.g., "Closes org/issues-repo#123") do not create a sidebar-linked issue in the PR.**
 - The above workflow will NOT detect cross-repo issue links with the default API.
 
-### 🔧 Workaround
+### **How to Enforce Cross-Repo Issue Linking**
 
 1. **Enforce a PR template:**  
    Require PR authors to include a line like:
@@ -148,6 +200,7 @@ If your code lives in one repo (e.g., `org/code-repo`) and issues are tracked in
 - [x] Set workflow as a required status check in branch protection rules.
 - [x] Disable admin bypass if strict enforcement is needed.
 - [x] For cross-repo issue tracking, enforce reference in PR body and update the workflow script.
+- [x] **Developers: Always include the issue reference (e.g., `Closes org/repo#123`) in the PR description/body, not in comments or titles.**
 
 ---
 
@@ -156,5 +209,8 @@ If your code lives in one repo (e.g., `org/code-repo`) and issues are tracked in
 - [GitHub Actions: Using GitHub Script](https://github.com/actions/github-script)
 - [GitHub Docs: Branch protection rules](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-protected-branches/about-protected-branches)
 - [GitHub Docs: Creating a pull request template](https://docs.github.com/en/github/building-a-strong-community/creating-a-pull-request-template-for-your-repository)
+- [GitHub Docs: Linking a pull request to an issue](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
+- [GitHub Docs: Using keywords in issues and pull requests](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/using-keywords-in-issues-and-pull-requests)
+- [GitHub Changelog: Choose whether merging linked pull requests closes the issue](https://github.blog/changelog/2025-04-23-users-can-now-choose-whether-merging-linked-pull-requests-automatically-closes-the-issue/)
 
 ---
