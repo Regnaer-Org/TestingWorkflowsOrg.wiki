@@ -1,6 +1,5 @@
 - We follow agile development processes
 - all issues are stored in GitHub
-- I currently have a daily snapshot workflow that records the latest snapshot of github issues and a copy for each day marked by its date.  Those files are located here and some samples are attached. https://github.com/Regnaer-Org/TestingWorkflowsOrg/tree/main/agilereporting
 - Goal is to be able to handle agile reporting in Power BI desktop
 - Limitation is that the latest snapshot alone won't allow me to do trend analysis such as how long an issue spent with a certain status or how many issues I had to move from one sprint to another of a certain issuetype.  Having to compile data from many snapshots (the daily snapshots) every time might be time consuming and resource intensive as well.
 - I want to continue using the github repo for file storage and connect to Power BI online using backups of the files in my onedrive.
