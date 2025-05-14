@@ -1,0 +1,7 @@
+Copilot provides an enterprise-grade, AI-powered assistant that integrates with our existing Microsoft and GitHub environment at no additional cost. Unlike our internal solution, which is slow and limited, Copilot uses advanced AI for productivity gains across development, reporting, and analysis.
+
+Developers receive context-aware code suggestions, automated documentation, and rapid troubleshooting, increasing speed and reducing errors. Project and Program Managers can automate reporting and extract actionable insights from our data, improving project visibility. Business Analysts can quickly query and visualize information, accelerating decision-making and reducing manual work.
+
+Copilot is SSO-enabled and operates within our enterprise boundaries, following Microsoft’s compliance and privacy standards. It does not expose sensitive data externally; all recommendations remain within our secure environment and can be reviewed before use.
+
+By deploying Copilot, we enable technical and business teams to work more efficiently, leverage our existing platforms, and keep pace with industry best practices. It outperforms our internal tools, requires no extra investment, and positions us to innovate at scale while maintaining security and control.
