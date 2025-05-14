@@ -2,7 +2,7 @@ Copilot is an enterprise-grade, AI-powered assistant that integrates seamlessly 
 
 Developers benefit from context-aware code suggestions, automated documentation, and rapid troubleshooting, increasing speed and reducing errors. Project and Program Managers automate reporting and extract actionable insights from data, while Business Analysts can quickly query and visualize information, reducing manual work.
 
-A standout advantage: Copilot empowers actuaries and other non-coders to generate Python or R scripts for risk modeling, automate data transformations, or create Power BI measures simply by describing their intent in plain language. In contrast, our internal solution is slow, requires technical intervention, and often relies on rigid templates. Copilot provides instant, high-quality code and analysis directly within familiar tools, enabling expert teams to rapidly experiment, iterate, and deliver analytics without IT bottlenecks.
+A standout advantage: Copilot empowers actuaries and other non-coders to generate Python or R scripts for risk modeling, automate data transformations, or create Power BI measures simply by describing their intent in plain language. In contrast to our internal solution, which is less flexible and relies heavily on predefined templates, Copilot provides instant, high-quality code and analysis directly within familiar tools. This allows expert teams to quickly experiment, iterate, and deliver analytics solutions independently.
 
 Copilot is SSO-enabled and operates within our enterprise boundaries, following Microsoft’s compliance and privacy standards. It does not expose sensitive data externally; all recommendations stay within our secure environment and can be reviewed before use.
 
