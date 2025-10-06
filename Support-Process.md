@@ -122,13 +122,13 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    A[Response Coordinator\nRotating Dev Lead] --- B[Triage\nAssembly\nCommunication]
-    C[Product Owner] --- D[Business Impact\nPrioritization\nStakeholder Updates]
-    E[Dev Lead] --- F[Technical Assessment\nResource Allocation\nImplementation Strategy]
-    G[Developer] --- H[Investigation\nImplementation\nTesting]
-    I[QA Tester] --- J[Validation\nRegression Testing]
-    K[Product Actuary] --- L[Business Context\nUser Impact Assessment]
-    M[Project Manager] --- N[Communication\nResource Management\nScheduling]
+    A[Response Coordinator\Rotating Dev Lead] --- B[Triage\Assembly\Communication]
+    C[Product Owner] --- D[Business Impact\Prioritization\Stakeholder Updates]
+    E[Dev Lead] --- F[Technical Assessment\Resource Allocation\Implementation Strategy]
+    G[Developer] --- H[Investigation\Implementation\Testing]
+    I[QA Tester] --- J[Validation\Regression Testing]
+    K[Product Actuary] --- L[Business Context\User Impact Assessment]
+    M[Project Manager] --- N[Best Practices\Retrospective Facilitation\Work Completion Tracking]
 ```
 
 ## Special Case Handling
