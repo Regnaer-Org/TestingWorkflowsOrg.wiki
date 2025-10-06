@@ -165,7 +165,7 @@ flowchart TD
 
 ### Emergency Channel Setup
 
-1. Create a dedicated emergency Slack/Teams channel named `#production-emergencies`.
+1. Create a dedicated emergency Teams channel named `#critical-production-support`.
 2. Required members:
    - All Product Owners
    - All Dev Leads
